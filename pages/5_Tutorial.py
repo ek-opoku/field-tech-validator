@@ -3,7 +3,7 @@ from app_theme import apply_water_theme
 from PIL import Image
 from pathlib import Path
 
-st.set_page_config(page_title="App Tutorial", layout="centered", initial_sidebar_state="expanded")
+st.set_page_config(page_title="FieldTech Pro | App Tutorial", layout="centered", initial_sidebar_state="expanded")
 apply_water_theme()
 
 project_root = Path(__file__).resolve().parents[1]
@@ -23,7 +23,7 @@ if "tutorial_step" not in st.session_state:
     st.session_state.tutorial_step = 0
 
 steps = [
-    {"title": "Welcome to Field Tech Validator", "content": "intro"},
+    {"title": "Welcome to FieldTech Pro", "content": "intro"},
     {"title": "1. Project Overview", "content": "dashboard"},
     {"title": "2. Phase 1: Route Planning", "content": "route"},
     {"title": "3. Phase 1: Parameters & Cloud Config", "content": "params"},
@@ -72,7 +72,7 @@ else:
     st.write("") # spacer
     
     if step_data["content"] == "intro":
-        st.write("Welcome to the **Interactive Field Tech Validator Tutorial**! This app is your daily companion, designed to streamline your workflow from route planning to active field sampling, ensuring all data is validated and safely synced to the cloud.")
+        st.write("Welcome to the **Interactive FieldTech Pro Tutorial**! This app is your daily companion, designed to streamline your workflow from route planning to active field sampling, ensuring all data is validated and safely synced to the cloud.")
         st.info("Click **Next** below to start the comprehensive guide.")
         
     elif step_data["content"] == "dashboard":
@@ -102,7 +102,7 @@ else:
         *   **Select Parameters:** By default, ALL parameters are pre-selected so you don't have to check them manually. You can uncheck any that you won't be testing today.
         *   **Advanced Configuration:** Expand this section to set up your cloud connection!
             *   Enter your **Cloud Ingest URL** (e.g., your central database endpoint).
-            *   Select your **Compliance Standard** (like EPA or WHO). This standard will be used by the Ground-Truth-Guard to validate your inputs in real-time.
+            *   Select your **Compliance Standard** (like EPA or WHO). This standard will be used by FieldGuard to validate your inputs in real-time.
         """)
         img = load_image("tutorial_prep_params.png")
         if img: st.image(img, use_container_width=True, caption="Parameters & Advanced Configuration")
@@ -121,7 +121,7 @@ else:
         st.markdown("""
         Welcome to **Phase 2: Active Data Collection**. The app now operates fully offline.
         *   **Selecting a Site:** Pick your current physical location from the dropdown. The app will load the historical averages for that specific well.
-        *   **Ground-Truth-Guard (QA/QC):** As you type in parameter values, the app checks them instantly. 
+        *   **FieldGuard (QA/QC):** As you type in parameter values, the app checks them instantly. 
             *   If you type a value that is unusually high compared to the historical average (e.g. a massive spike in Turbidity), the input field will turn red and throw a **WARNING**. 
             *   This prevents typos and catches bad sensor calibrations right there in the field!
         *   **Saving:** Hitting 'Save' drops the validated data into a secure offline queue.

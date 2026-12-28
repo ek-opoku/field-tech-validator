@@ -1,0 +1,4 @@
+SiteID,Date,Parameter,Value,Unit,Basis,Provenance
+001,2026-01-15,temperature_c,68,degF,,measured
+001,2026-01-15,nitrate_mg_l_as_n,250,ug/L,N,measured
+001,2026-01-15,conductivity_us_cm,0.5,mS/cm,,measured

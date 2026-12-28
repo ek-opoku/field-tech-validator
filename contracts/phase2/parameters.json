@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "parameters": [
+    {"id":"ph","unit":"pH","basis":null,"aliases":["pH (standard units)","ph"]},
+    {"id":"temperature_c","unit":"degC","basis":null,"aliases":["Temperature, water (deg C)","water_temp_c","temperature_c"]},
+    {"id":"turbidity_ntu","unit":"NTU","basis":null,"aliases":["Turbidity (NTU)","turbidity_ntu"]},
+    {"id":"dissolved_oxygen_mg_l","unit":"mg/L","basis":null,"aliases":["Oxygen, dissolved (mg/L)","Dissolved Oxygen (mg/L)","dissolved_oxygen_mg_l"]},
+    {"id":"dissolved_oxygen_percent_sat","unit":"percent saturation","basis":null,"aliases":["Oxygen, dissolved (% saturation)","Dissolved Oxygen (% saturation)","dissolved_oxygen_percent_sat","dissolved_oxygen_sat"]},
+    {"id":"nitrate_mg_l_as_n","unit":"mg/L","basis":"N","aliases":["Nitrate, dissolved (mg/L as N)","nitrate_mg_l_as_n"]},
+    {"id":"nitrite_mg_l_as_n","unit":"mg/L","basis":"N","aliases":["Nitrite, dissolved (mg/L as N)","nitrite_mg_l_as_n"]},
+    {"id":"orthophosphate_mg_l_as_p","unit":"mg/L","basis":"P","aliases":["Orthophosphate, dissolved (mg/L as P)","Phosphate, dissolved (mg/L as P)","orthophosphate_mg_l_as_p","phosphate_mg_l_as_p"],"ambiguousAliases":["Phosphate, dissolved (mg/L as P)","phosphate_mg_l_as_p"]},
+    {"id":"conductivity_us_cm","unit":"uS/cm","basis":null,"aliases":["Conductivity (uS/cm)","conductivity_us_cm"]},
+    {"id":"depth_to_water_m","unit":"m","basis":null,"aliases":["Depth to water table (m)","depth_to_water_m","depth_to_water"]}
+  ],
+  "identityAliases": {
+    "siteId":["SiteID","MonitoringLocationIdentifier","monitoring_location_id"],
+    "date":["Date","ActivityStartDate","activity_start_date"],
+    "latitude":["Latitude","ActivityLocation/LatitudeMeasure","latitude"],
+    "longitude":["Longitude","ActivityLocation/LongitudeMeasure","longitude"]
+  },
+  "conversions": [
+    {"parameterId":"temperature_c","fromUnit":"degF","toUnit":"degC","operation":"subtract_then_multiply","subtract":32,"multiply":0.5555555555555556},
+    {"parameterId":"nitrate_mg_l_as_n","fromUnit":"ug/L","toUnit":"mg/L","basis":"N","operation":"multiply","multiply":0.001},
+    {"parameterId":"nitrite_mg_l_as_n","fromUnit":"ug/L","toUnit":"mg/L","basis":"N","operation":"multiply","multiply":0.001},
+    {"parameterId":"orthophosphate_mg_l_as_p","fromUnit":"ug/L","toUnit":"mg/L","basis":"P","operation":"multiply","multiply":0.001},
+    {"parameterId":"dissolved_oxygen_mg_l","fromUnit":"ug/L","toUnit":"mg/L","basis":null,"operation":"multiply","multiply":0.001},
+    {"parameterId":"conductivity_us_cm","fromUnit":"mS/cm","toUnit":"uS/cm","operation":"multiply","multiply":1000},
+    {"parameterId":"depth_to_water_m","fromUnit":"ft","toUnit":"m","operation":"multiply","multiply":0.3048}
+  ]
+}

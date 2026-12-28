@@ -264,7 +264,7 @@ def render_coc_pdf(
         topMargin=0.65 * inch,
         bottomMargin=0.65 * inch,
         title="Chain of Custody",
-        author="Field Tech Validator",
+        author="FieldTech Pro",
     )
 
     now = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -421,7 +421,7 @@ def render_coc_pdf(
         c.setFont("Helvetica", 8)
         c.setFillColor(colors.HexColor("#667085"))
         page = c.getPageNumber()
-        footer = f"Field Tech Validator • CoC Report {report_id} • Batch SHA256 {batch_hash[:12]}… • Page {page}"
+        footer = f"FieldTech Pro • CoC Report {report_id} • Batch SHA256 {batch_hash[:12]}… • Page {page}"
         c.drawString(doc.leftMargin, 0.45 * inch, footer)
         c.restoreState()
 

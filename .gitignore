@@ -39,3 +39,39 @@ venv.bak/
 
 # Large uncompressed datasets
 data_wide_imputed.csv
+
+# Phase 2 frontend
+node_modules/
+frontend/dist/
+frontend/dist-production/
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo
+
+# Environment & local secrets
+.env.*
+!.env.example
+
+# Office lock files
+~$*
+
+# Runtime-generated field, gateway, and reporting artifacts
+edge_app/inbox/*.csv
+edge_app/inbox/*.sig
+edge_app/inbox/*.processed
+edge_app/inbox/*.rejected
+gateway_sync/offline_buffer.csv
+cloud_analytics/incoming/*.csv
+cloud_analytics/reports/*.pdf
+cloud_analytics/.coc_state.json
+
+# Large local AI model weights (never commit to Git)
+edge_app/models/
+models/
+
+# Private / unpublished Word manuscripts & proposal extracts (kept locally, excluded from public OSS repo)
+*.docx
+archive/proposals/phase2_proposal_extracted.txt
+
+# Logs
+*.log

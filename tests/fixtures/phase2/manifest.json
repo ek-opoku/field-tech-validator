@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "cases": [
+    {
+      "file": "valid_wide.csv",
+      "outcome": "accept",
+      "expected": "Two synthetic sites, six results; retain site 001 as text and all dates as date-only.",
+      "sourceRows": 3,
+      "normalizedResults": 6,
+      "sha256": "7e9a86127db01bae6e3915f05f828ce199e394768e49b5719dcbde939c677925"
+    },
+    {
+      "file": "valid_wide.csv.gz",
+      "outcome": "accept_or_exact_reimport",
+      "expected": "Decoded hash equals valid_wide.csv; same mapping/project must default to no-op on second import.",
+      "sourceRows": 3,
+      "normalizedResults": 6,
+      "sha256": "082ccdb97e76fad0b155a2346874732c99210789df711ae1a3a61abe06024a3a"
+    },
+    {
+      "file": "valid_raw_aliases.csv",
+      "outcome": "accept",
+      "expected": "Two correctly mapped results; provenance defaults to unknown.",
+      "sourceRows": 1,
+      "normalizedResults": 2,
+      "sha256": "ec5200ab9e2c1f238a6539c29d97486a4638bbdc632cda633512b5e7614aa1ab"
+    },
+    {
+      "file": "valid_clean_aliases.csv",
+      "outcome": "accept",
+      "expected": "Covers the actual processed-file orthophosphate alias, not only the cleaning script's phosphate alias.",
+      "sourceRows": 1,
+      "normalizedResults": 2,
+      "sha256": "a2721f76fe07f277a108a3023a0d2f99a7286aed1cee852f3013f2436ad8704d"
+    },
+    {
+      "file": "mixed_units.csv",
+      "outcome": "accept_with_conversions",
+      "expected": "Expected values 20 degC, 0.25 mg/L as N, and 500 uS/cm; retain originals.",
+      "sourceRows": 3,
+      "normalizedResults": 3,
+      "sha256": "42a57b477412e28a43d86e663bc272ab4477a48fd6095e4e844c4303189ce7e0"
+    },
+    {
+      "file": "incompatible_units.csv",
+      "outcome": "result_errors",
+      "expected": "Do not automatically convert nitrate basis or treat FNU as NTU; two blocked results.",
+      "sourceRows": 2,
+      "normalizedResults": 0,
+      "sha256": "7ab1ad99090d635a83552c493081ce438bfd8b1e32b0088cb7be163340287276"
+    },
+    {
+      "file": "qualifiers.csv",
+      "outcome": "accept_with_qualifiers",
+      "expected": "Four results; censored values remain null with limits 0.02 and 50; ND has no known limit; two missing cells.",
+      "sourceRows": 3,
+      "normalizedResults": 4,
+      "sha256": "485abd35a824a4d798b24b5827b53c3fa3776c6cf15ae4eec86944aa0d5d0cdd"
+    },
+    {
+      "file": "provenance.csv",
+      "outcome": "accept",
+      "expected": "Measured-only history includes only the first result; all three start unreviewed.",
+      "sourceRows": 3,
+      "normalizedResults": 3,
+      "sha256": "f428c95dc7d2a6f627743d55a6877993832d151e98921323917cfb1a9ef7408c"
+    },
+    {
+      "file": "duplicate_rows.csv",
+      "outcome": "duplicate_decision",
+      "expected": "Two identical candidates within a new file require skip or retain-as-replicate; skip yields two results, retain yields four.",
+      "sourceRows": 2,
+      "sha256": "5587dceddf2b14a0a82a9b550392db8972e9a33d2de61d8aa1fec83eb22b3d3c"
+    },
+    {
+      "file": "revised_wide.csv",
+      "outcome": "merge_decision",
+      "expected": "After valid_wide.csv, changed same-site/date results need explicit conflict/replicate resolution; do not overwrite existing results.",
+      "sourceRows": 3,
+      "sha256": "ad6c537a5e3f62013fbb78816a626e366c25a9fb001db28d1c7313226679c614"
+    },
+    {
+      "file": "locations.csv",
+      "outcome": "accept_with_unmapped_site",
+      "expected": "Three sites, including one without coordinates and one valid zero pair. No history results.",
+      "sourceRows": 3,
+      "normalizedResults": 0,
+      "sha256": "615ecbf4a2538d78c785083204076e0fd5674d375f0b92eed445f677066c5a87"
+    },
+    {
+      "file": "coordinate_conflicts.csv",
+      "outcome": "coordinate_decision",
+      "expected": "Same site has two coordinate pairs; require explicit resolution and retain source versions.",
+      "sourceRows": 2,
+      "sha256": "96bca252be3d2aacba528679b44ec4174896e586baf3d615b72563ba80b9ab25"
+    },
+    {
+      "file": "invalid_rows.csv",
+      "outcome": "preview_errors",
+      "expected": "Blank ID and invalid date block rows; out-of-range coordinates require correction or explicit unmapped-site resolution; nonnumeric temperature is a result error. No automatic activation.",
+      "sourceRows": 4,
+      "sha256": "36117fee35c331e9f333fa0d7aecdb2f8e77d55b5ceb5b7e0dea9a2f237a9a20"
+    },
+    {
+      "file": "timestamps.csv",
+      "outcome": "time_decisions",
+      "expected": "America/Denver: preserve date-only; normalize explicit offset to 17:00Z; fall DST overlap requires offset; spring gap is invalid; slash date requires selected format.",
+      "sourceRows": 5,
+      "sha256": "892a4902cfdea277657b559689933673d6b2b928862839f8ce25433a62b84f88"
+    },
+    {
+      "file": "malformed.csv",
+      "outcome": "file_error",
+      "expected": "Unclosed CSV quote blocks the entire file; no active-version change.",
+      "sha256": "468267c4af5f5a1601180631bcbdd8cb444b6db8651d08feaad5bf827c0d2eba"
+    },
+    {
+      "file": "duplicate_headers.csv",
+      "outcome": "file_error",
+      "expected": "Duplicate headers block import; do not pick one by position.",
+      "sourceRows": 1,
+      "sha256": "d4ba4385c5f94da1315fcc29c54637b81b8a1c9ef2a45e4496ab4feea771e8a5"
+    },
+    {
+      "file": "truncated.csv.gz",
+      "outcome": "file_error",
+      "expected": "Gzip integrity failure blocks activation.",
+      "sha256": "2e7bed3fa240ef705ab5f6050b98631c4364f7309892c5764225ca6389334539"
+    },
+    {
+      "file": "valid_workbook.xlsx",
+      "outcome": "accept",
+      "expected": "Select History and Locations; three history rows, two locations, six results, string ID 001.",
+      "sourceRows": 3,
+      "normalizedResults": 6,
+      "sha256": "464e0ef45ae118c7d419835a1a7c009c9753416168d3320f9b8eed464581d332"
+    },
+    {
+      "file": "excel_formula_and_id.xlsx",
+      "outcome": "cell_decisions",
+      "expected": "A2 is a date-only serial; B2 displays 001 but stores 1, requiring identifier choice; mapped formula C2 blocks that result even with a cached value.",
+      "sourceRows": 1,
+      "sha256": "4377780b2f4487a86226b0f7552461a91299a6a133869b7bcbf766e23889adbd"
+    },
+    {
+      "file": "excel_1904_dates.xlsx",
+      "outcome": "accept",
+      "expected": "Respect 1904 workbook epoch: observedDate 2026-01-15, observedAt null, one result.",
+      "sourceRows": 1,
+      "normalizedResults": 1,
+      "sha256": "64f5a264cf86e26ad52744b4c46ab6970fe72afdf249ced527a72882c1744b77"
+    }
+  ]
+}

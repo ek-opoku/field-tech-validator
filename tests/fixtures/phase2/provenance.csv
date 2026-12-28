@@ -1,0 +1,4 @@
+SiteID,Date,Parameter,Value,Unit,Basis,Provenance
+001,2026-01-15,ph,7.2,pH,,measured
+001,2026-01-16,ph,7.3,pH,,imputed
+001,2026-01-17,ph,7.4,pH,,unknown

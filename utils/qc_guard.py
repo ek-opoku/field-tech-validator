@@ -1,3 +1,10 @@
+"""Phase 1 legacy validation module for FieldGuard (formerly Ground-Truth-Guard).
+
+Provides deterministic physical sanity limits, site-specific historical bounds,
+and static compliance-standard checks for the Streamlit field collection workflow.
+Existing public symbol names and signatures are preserved for backward compatibility.
+"""
+
 import csv
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple, Any
