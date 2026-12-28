@@ -499,10 +499,10 @@ def qc_warnings(
     return warnings
 
 
-st.set_page_config(page_title="Edge Field Entry", layout="centered", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="FieldTech Pro | Edge Field Entry", layout="centered", initial_sidebar_state="collapsed")
 inject_glove_ui_css()
 
-st.title("Edge Field Entry (Offline)")
+st.title("FieldTech Pro — Edge Field Entry")
 st.caption("This form writes schema-valid CSV drops to `edge_app/inbox/` for later gateway sync.")
 
 with st.expander("Schema (exact headers)", expanded=False):

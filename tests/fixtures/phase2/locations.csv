@@ -1,0 +1,4 @@
+SiteID,Latitude,Longitude,Name
+001,40.1,-105.1,Synthetic well A
+SYN-C,,,Unmapped synthetic site
+SYN-Z,0,0,Synthetic origin coordinate

@@ -1,0 +1,5 @@
+Date,SiteID,Latitude,Longitude,"Temperature, water (deg C)",pH (standard units),Provenance
+2026-01-15,,40,-105,10,7,unknown
+2026-02-30,001,40,-105,10,7,unknown
+2026-01-15,SYN-X,91,-105,10,7,unknown
+2026-01-15,SYN-Y,40,-105,not-a-number,7,unknown

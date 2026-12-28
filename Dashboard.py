@@ -4,7 +4,7 @@ import os
 import plotly.express as px
 from app_theme import apply_water_theme
 
-st.set_page_config(page_title="Dashboard", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="FieldTech Pro | Dashboard", layout="wide", initial_sidebar_state="collapsed")
 apply_water_theme()
 
 @st.cache_data(show_spinner="Loading data...")
@@ -109,7 +109,7 @@ def executive_metric_label_value(col: str, val) -> tuple[str, str]:
     return label, formatted
 
 
-st.title('Field Tech Validator')
+st.title('FieldTech Pro')
 
 tab1, tab2, tab3 = st.tabs([
     'Project Overview', 

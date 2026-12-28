@@ -1,0 +1,3 @@
+SiteID,Date,Parameter,Value,Unit,Basis,Provenance
+001,2026-01-15,nitrate_mg_l_as_n,10,mg/L,NO3,measured
+001,2026-01-15,turbidity_ntu,4,FNU,,measured

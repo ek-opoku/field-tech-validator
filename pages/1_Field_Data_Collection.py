@@ -295,7 +295,7 @@ def qc_warnings(*, ph: float | None, temperature_c: float | None, turbidity_ntu:
 
 # ---------------- APP LOGIC ----------------
 
-st.set_page_config(page_title="Field Data Collection", layout="centered", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="FieldTech Pro | Field Data Collection", layout="centered", initial_sidebar_state="collapsed")
 apply_water_theme()
 
 # Session State Initialization

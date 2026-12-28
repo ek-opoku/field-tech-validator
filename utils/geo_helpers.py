@@ -115,7 +115,7 @@ def get_osrm_distance_matrix(nodes: List[Site]) -> List[List[int]]:
     url = f"http://router.project-osrm.org/table/v1/driving/{coords}?annotations=distance"
     
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "FieldTechValidator/1.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "FieldTech Pro/1.0"})
         with urllib.request.urlopen(req, timeout=5) as response:
             data = json.loads(response.read().decode())
             if data.get("code") == "Ok":

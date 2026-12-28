@@ -72,7 +72,7 @@ def main() -> int:
         return 2
 
     print("")
-    print("Launching Field Tech Data Validator (hybrid)...")
+    print("Launching FieldTech Pro (hybrid)...")
     print("")
     print(f"- Edge app URL:   http://localhost:{args.edge_port}")
     print(f"- Cloud app URL:  http://localhost:{args.cloud_port}")
